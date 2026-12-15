@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#09090b"/>
+  <rect x="48" y="48" width="704" height="354" rx="14" fill="#121215" stroke="#27272a" stroke-width="2"/>
+  <line x1="48" y1="108" x2="752" y2="108" stroke="#27272a" stroke-width="1.5"/>
+  <text x="84" y="84" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">WINDOWS DESKTOP APPLICATION</text>
+  <text x="84" y="185" fill="#fafafa" font-family="Inter, sans-serif" font-size="40" font-weight="700">Inventory System</text>
+  <text x="84" y="226" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="18">Desktop Stock &amp; Catalog Tracker • C# &amp; SQLite</text>
+  <rect x="84" y="276" width="116" height="36" rx="8" fill="#f97316"/>
+  <text x="142" y="299" text-anchor="middle" fill="#09090b" font-family="Inter, sans-serif" font-size="14" font-weight="700">C# / .NET</text>
+  <rect x="214" y="276" width="114" height="36" rx="8" fill="#18181b" stroke="#27272a"/>
+  <text x="271" y="299" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="14" font-weight="500">SQLite</text>
+  <rect x="342" y="276" width="140" height="36" rx="8" fill="#18181b" stroke="#27272a"/>
+  <text x="412" y="299" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="14" font-weight="500">Visual Studio</text>
+</svg>
