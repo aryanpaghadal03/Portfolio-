@@ -143,7 +143,7 @@ function Hero() {
                 </div>
                 <div className="flex items-start justify-between gap-4 border-b border-zinc-900 pb-3">
                   <dt className="text-zinc-500">Undergraduate</dt>
-                  <dd className="text-zinc-100 font-medium text-right">BCA • 86.4% (2025)</dd>
+                  <dd className="text-zinc-100 font-medium text-right">BCA</dd>
                 </div>
                 <div className="flex items-start justify-between gap-4 border-b border-zinc-900 pb-3">
                   <dt className="text-zinc-500">Internship</dt>
