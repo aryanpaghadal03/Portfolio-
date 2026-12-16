@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Code, Database, Server, Cpu, Wrench, Layers } from 'lucide-react';
-import Card from '../ui/Card';
-import Badge from '../ui/Badge';
 import { TechLogo } from '../ui/TechLogo';
 import { useSkills } from '../../hooks/usePortfolio';
 import type { Skill, SkillCategory } from '../../types';
@@ -11,60 +9,15 @@ const categoryMeta: Record<
   {
     label: string;
     icon: typeof Code;
-    bg: string;
-    text: string;
-    border: string;
   }
 > = {
-  frontend: {
-    label: 'Frontend',
-    icon: Code,
-    bg: 'bg-amber-500/10',
-    text: 'text-amber-300',
-    border: 'border-amber-500/40',
-  },
-  backend: {
-    label: 'Backend & Languages',
-    icon: Server,
-    bg: 'bg-emerald-500/10',
-    text: 'text-emerald-300',
-    border: 'border-emerald-500/40',
-  },
-  database: {
-    label: 'Databases',
-    icon: Database,
-    bg: 'bg-orange-500/10',
-    text: 'text-orange-300',
-    border: 'border-orange-500/40',
-  },
-  devops: {
-    label: 'Cloud & AI',
-    icon: Cpu,
-    bg: 'bg-rose-500/10',
-    text: 'text-rose-300',
-    border: 'border-rose-500/40',
-  },
-  tools: {
-    label: 'Tools & IDEs',
-    icon: Wrench,
-    bg: 'bg-zinc-800',
-    text: 'text-zinc-200',
-    border: 'border-zinc-600',
-  },
-  soft: {
-    label: 'Soft Skills',
-    icon: Layers,
-    bg: 'bg-lime-500/10',
-    text: 'text-lime-300',
-    border: 'border-lime-500/40',
-  },
-  other: {
-    label: 'Other',
-    icon: Layers,
-    bg: 'bg-zinc-800',
-    text: 'text-zinc-300',
-    border: 'border-zinc-700',
-  },
+  frontend: { label: 'Frontend', icon: Code },
+  backend: { label: 'Backend & Languages', icon: Server },
+  database: { label: 'Databases', icon: Database },
+  devops: { label: 'Cloud & AI', icon: Cpu },
+  tools: { label: 'Tools & IDEs', icon: Wrench },
+  soft: { label: 'Soft Skills', icon: Layers },
+  other: { label: 'Other', icon: Layers },
 };
 
 function Skills() {
@@ -92,103 +45,107 @@ function Skills() {
     groupedCategories.find((c) => c.id === activeCategory) || groupedCategories[0];
 
   return (
-    <section id="skills" className="section bg-[#0a0a0b] border-t border-zinc-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
+    <section id="skills" className="section border-t border-white/10 bg-black">
+      <div className="container">
+        <div className="mx-auto max-w-6xl">
+          {/* Header */}
           <div className="mb-10">
-            <span className="section-eyebrow mb-2">Skills</span>
-            <h2 className="section-title">Technical Stack</h2>
+            <span className="section-eyebrow">04 // Technical Stack</span>
+            <h2 className="section-title">Tools &amp; Architecture</h2>
             <p className="section-subtitle">
-              Languages, frameworks, databases, and developer tools I work with.
+              Languages, frameworks, databases, and developer tooling across full-stack, mobile, and desktop workflows.
             </p>
           </div>
 
           {isLoading || !currentCategory ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 animate-pulse">
+            <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3 animate-pulse">
               {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div key={n} className="h-20 bg-[#121215] border border-zinc-800 rounded-xl" />
+                <div key={n} className="h-20 bg-black" />
               ))}
             </div>
           ) : (
             <>
-              {/* Category Tabs */}
-              <div className="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Skill categories">
+              {/* Monochrome Category Tabs */}
+              <div
+                className="mb-8 flex flex-wrap gap-px border border-white/15 bg-white/15 w-fit"
+                role="tablist"
+                aria-label="Skill categories"
+              >
                 {groupedCategories.map((category) => {
                   const Icon = category.icon;
+                  const isActive = currentCategory.id === category.id;
                   return (
                     <button
                       key={category.id}
                       onClick={() => setActiveCategory(category.id)}
                       role="tab"
-                      aria-selected={currentCategory.id === category.id}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                        currentCategory.id === category.id
-                          ? `${category.bg} ${category.text} border ${category.border}`
-                          : 'bg-[#121215] text-zinc-400 border border-zinc-800 hover:text-zinc-100 hover:border-zinc-700'
+                      aria-selected={isActive}
+                      className={`inline-flex items-center gap-2 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-white text-black font-medium'
+                          : 'bg-black text-white/60 hover:bg-white/[0.05] hover:text-white'
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="h-3.5 w-3.5" />
                       {category.label}
                     </button>
                   );
                 })}
               </div>
 
-              {/* Skills Grid with Logos */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* Active Category 1px Grid with Tech Logos */}
+              <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
                 {currentCategory.skills.map((skill) => (
-                  <Card
+                  <div
                     key={skill._id}
-                    className="p-4 flex items-center gap-3.5 hover:border-amber-500/40"
+                    className="flex items-center gap-4 bg-black p-4 transition-colors hover:bg-white/[0.04]"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#0a0a0b] border border-zinc-800 flex items-center justify-center flex-shrink-0">
-                      <TechLogo name={skill.name} className="w-5 h-5" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 bg-black">
+                      <TechLogo name={skill.name} className="h-5 w-5" />
                     </div>
-                    <h4 className="font-semibold text-zinc-100 truncate">{skill.name}</h4>
-                  </Card>
+                    <h4 className="truncate text-sm font-medium text-white">{skill.name}</h4>
+                  </div>
                 ))}
               </div>
 
-              {/* All Categories Summary */}
+              {/* All Categories Overview 1px Grid */}
               <div className="mt-14">
-                <h3 className="text-lg font-bold text-zinc-100 mb-6">All Categories Overview</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.26em] text-white/50">
+                  Full Matrix
+                </h3>
+                <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
                   {groupedCategories.map((category) => {
                     const Icon = category.icon;
-
                     return (
-                      <Card key={category.id} className="p-6 hover:border-zinc-700">
-                        <div className="flex items-center gap-3.5 mb-4">
-                          <div
-                            className={`w-10 h-10 rounded-lg flex items-center justify-center ${category.bg}`}
-                          >
-                            <Icon className={`w-5 h-5 ${category.text}`} />
+                      <div key={category.id} className="bg-black p-6">
+                        <div className="mb-4 flex items-center gap-3.5">
+                          <div className="flex h-9 w-9 items-center justify-center border border-white/20 bg-black">
+                            <Icon className="h-4 w-4 text-white" />
                           </div>
                           <div>
-                            <h4 className="text-base font-bold text-zinc-100">{category.label}</h4>
-                            <p className="text-xs font-mono text-zinc-500">
-                              {category.skills.length} technologies
+                            <h4 className="text-sm font-medium text-white">{category.label}</h4>
+                            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                              {category.skills.length} items
                             </p>
                           </div>
                         </div>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-1.5">
                           {category.skills.slice(0, 8).map((skill) => (
                             <span
                               key={skill._id}
-                              className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-300"
+                              className="inline-flex items-center gap-1.5 border border-white/15 bg-black px-2.5 py-1 font-mono text-[11px] text-white/80"
                             >
-                              <TechLogo name={skill.name} className="w-3.5 h-3.5" />
+                              <TechLogo name={skill.name} className="h-3.5 w-3.5" />
                               {skill.name}
                             </span>
                           ))}
                           {category.skills.length > 8 && (
-                            <Badge variant="primary" size="sm">
-                              +{category.skills.length - 8} more
-                            </Badge>
+                            <span className="border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white">
+                              +{category.skills.length - 8}
+                            </span>
                           )}
                         </div>
-                      </Card>
+                      </div>
                     );
                   })}
                 </div>

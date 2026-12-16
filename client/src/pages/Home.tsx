@@ -1,4 +1,5 @@
 import Hero from '../components/sections/Hero';
+import TechMarquee from '../components/sections/TechMarquee';
 import About from '../components/sections/About';
 import Projects from '../components/sections/Projects';
 import Experience from '../components/sections/Experience';
@@ -9,6 +10,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <TechMarquee />
       <About />
       <Projects />
       <Experience />

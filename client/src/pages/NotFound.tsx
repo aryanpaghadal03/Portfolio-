@@ -1,30 +1,24 @@
 import { Link } from 'react-router-dom';
-import { Home, RotateCcw } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import CornerFrame from '../components/ui/CornerFrame';
 
 function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 bg-[#0a0a0b] pt-20">
-      <div className="text-center">
-        <h1 className="text-8xl font-bold text-amber-400 mb-4 font-mono">404</h1>
-        <h2 className="text-3xl font-semibold text-zinc-100 mb-4">Page Not Found</h2>
-        <p className="text-zinc-400 mb-8 max-w-md mx-auto">
-          Sorry, we couldn&apos;t find the page you&apos;re looking for. It might have been moved or doesn&apos;t exist.
+    <section className="relative z-20 flex min-h-[80vh] items-center justify-center px-5 pt-24">
+      <CornerFrame className="max-w-lg p-10 text-center space-y-5">
+        <span className="section-eyebrow">Error // 404</span>
+        <h1 className="font-vt text-7xl text-white">404</h1>
+        <p className="text-sm leading-relaxed text-white/65">
+          The requested route does not exist in this portfolio architecture.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="pt-2">
           <Link to="/" className="btn btn-primary px-6 py-3">
-            <Home className="w-4 h-4" />
-            Go Home
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Return Home
           </Link>
-          <button
-            onClick={() => window.history.back()}
-            className="btn btn-secondary px-6 py-3"
-          >
-            <RotateCcw className="w-4 h-4" />
-            Go Back
-          </button>
         </div>
-      </div>
-    </div>
+      </CornerFrame>
+    </section>
   );
 }
 

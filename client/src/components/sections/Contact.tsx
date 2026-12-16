@@ -6,7 +6,7 @@ import { GithubIcon, LinkedinIcon, TwitterIcon } from '../ui/SocialIcons';
 import Button from '../ui/Button';
 import Input from '../ui/Input';
 import Textarea from '../ui/Textarea';
-import Card from '../ui/Card';
+import CornerFrame from '../ui/CornerFrame';
 import { useToast } from '../../context/ToastContext';
 import { useProfile, useSubmitContact } from '../../hooks/usePortfolio';
 import { getErrorMessage } from '../../services/api';
@@ -80,61 +80,66 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="section bg-[#0e0e11] border-t border-zinc-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
+    <section id="contact" className="section border-t border-white/10 bg-black">
+      <div className="container">
+        <div className="mx-auto max-w-6xl">
+          {/* Header */}
           <div className="mb-12">
-            <span className="section-eyebrow mb-2">Contact</span>
-            <h2 className="section-title">Get In Touch</h2>
+            <span className="section-eyebrow">05 // Contact</span>
+            <h2 className="section-title">Initiate A Conversation</h2>
             <p className="section-subtitle">
-              Open to software engineering internships, full-stack projects, and collaboration.
+              Open to software engineering internships, full-stack MERN projects, and collaboration.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8">
-            {/* Contact Info */}
+          <div className="grid gap-8 lg:grid-cols-12">
+            {/* Direct Channels */}
             <div className="lg:col-span-5 space-y-6">
-              <Card className="p-6 sm:p-7">
-                <h3 className="text-lg font-bold text-zinc-100 mb-3">Contact Details</h3>
-                <p className="text-zinc-400 text-sm mb-6 leading-relaxed">
-                  Reach out directly via email, phone, or social links — or send a message using the form.
-                </p>
+              <CornerFrame className="p-6 sm:p-7 space-y-6">
+                <div>
+                  <h3 className="font-mono text-xs uppercase tracking-[0.24em] text-white">
+                    Direct Coordinates
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/60">
+                    Reach out via email, phone, or channels — or leave a note using the message terminal.
+                  </p>
+                </div>
 
-                <div className="space-y-3">
+                <div className="grid gap-px border border-white/15 bg-white/15">
                   {contactInfo.map((item) =>
                     item.href ? (
                       <a
                         key={item.label}
                         href={item.href}
-                        className="flex items-center gap-4 p-3.5 rounded-lg bg-[#0a0a0b] border border-zinc-800 hover:border-amber-500/50 transition-colors"
+                        className="flex items-center gap-4 bg-black p-4 transition-colors hover:bg-white/[0.04]"
                       >
-                        <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0">
-                          <item.icon className="w-4 h-4 text-amber-400" />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/20 bg-black">
+                          <item.icon className="h-4 w-4 text-white" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-mono text-[11px] uppercase text-zinc-500">{item.label}</p>
-                          <p className="text-sm text-zinc-100 font-medium break-all">{item.value}</p>
+                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                            {item.label}
+                          </p>
+                          <p className="break-all text-sm text-white">{item.value}</p>
                         </div>
                       </a>
                     ) : (
-                      <div
-                        key={item.label}
-                        className="flex items-center gap-4 p-3.5 rounded-lg bg-[#0a0a0b] border border-zinc-800"
-                      >
-                        <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0">
-                          <item.icon className="w-4 h-4 text-amber-400" />
+                      <div key={item.label} className="flex items-center gap-4 bg-black p-4">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/20 bg-black">
+                          <item.icon className="h-4 w-4 text-white" />
                         </div>
                         <div>
-                          <p className="font-mono text-[11px] uppercase text-zinc-500">{item.label}</p>
-                          <p className="text-sm text-zinc-100 font-medium">{item.value}</p>
+                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                            {item.label}
+                          </p>
+                          <p className="text-sm text-white">{item.value}</p>
                         </div>
                       </div>
                     )
                   )}
                 </div>
 
-                <div className="mt-5 pt-5 border-t border-zinc-800 flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-3 border-t border-white/15 pt-5">
                   <div className="flex gap-2">
                     {socialLinks.map((social) => (
                       <a
@@ -142,39 +147,43 @@ function Contact() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-10 h-10 rounded-lg bg-[#0a0a0b] border border-zinc-800 flex items-center justify-center text-zinc-300 hover:border-amber-500/50 hover:text-amber-400 transition-colors"
+                        className="flex h-9 w-9 items-center justify-center border border-white/20 bg-black text-white/75 transition-colors hover:border-white hover:text-white"
                         aria-label={social.label}
                       >
-                        <social.icon className="w-5 h-5" />
+                        <social.icon className="h-4 w-4" />
                       </a>
                     ))}
                   </div>
                   <Button type="button" variant="secondary" size="sm" onClick={copyEmail}>
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="h-3.5 w-3.5" />
                     Copy Email
                   </Button>
                 </div>
-              </Card>
+              </CornerFrame>
 
-              <Card className="p-6 sm:p-7 border-amber-500/30 bg-[#151310]">
-                <h3 className="text-lg font-bold text-zinc-100 mb-2">Direct Email</h3>
-                <p className="text-sm text-zinc-300 mb-5 leading-relaxed">
-                  Prefer sending an email straight from your mail client?
+              <CornerFrame className="p-6 sm:p-7">
+                <h3 className="font-mono text-xs uppercase tracking-[0.24em] text-white">
+                  Direct Mail Client
+                </h3>
+                <p className="mt-2 mb-5 text-sm leading-relaxed text-white/60">
+                  Prefer sending a message directly from your mail application?
                 </p>
-                <a href={`mailto:${email}`} className="btn btn-primary w-full py-2.5 text-sm">
+                <a href={`mailto:${email}`} className="btn btn-primary w-full py-3">
                   Email {email}
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </a>
-              </Card>
+              </CornerFrame>
             </div>
 
             {/* Contact Form */}
             <div className="lg:col-span-7">
-              <Card className="p-6 sm:p-8 h-full">
-                <h3 className="text-lg font-bold text-zinc-100 mb-6">Send a Message</h3>
+              <CornerFrame className="h-full p-6 sm:p-8">
+                <h3 className="mb-6 font-mono text-xs uppercase tracking-[0.24em] text-white">
+                  Send a Message
+                </h3>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-                  <div className="grid sm:grid-cols-2 gap-5">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     <Input
                       label="Name"
                       placeholder="Your name"
@@ -209,7 +218,7 @@ function Contact() {
 
                   <Button
                     type="submit"
-                    className="w-full sm:w-auto"
+                    className="w-full sm:w-auto px-7 py-3.5"
                     isLoading={submitContact.isPending}
                   >
                     {submitContact.isPending ? (
@@ -217,12 +226,12 @@ function Contact() {
                     ) : (
                       <>
                         Send Message
-                        <Send className="w-4 h-4" />
+                        <Send className="h-3.5 w-3.5" />
                       </>
                     )}
                   </Button>
                 </form>
-              </Card>
+              </CornerFrame>
             </div>
           </div>
         </div>

@@ -9,25 +9,25 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
   ({ className, variant = 'default', size = 'md', children, ...props }, ref) => {
     const variants = {
-      default: 'bg-zinc-900 text-zinc-200 border border-zinc-800',
-      primary: 'bg-amber-500/10 text-amber-300 border border-amber-500/25',
-      success: 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25',
-      warning: 'bg-orange-500/10 text-orange-300 border border-orange-500/25',
-      error: 'bg-red-500/10 text-red-300 border border-red-500/25',
-      gray: 'bg-zinc-900 text-zinc-300 border border-zinc-800',
+      default: 'bg-black text-white/80 border border-white/20',
+      primary: 'bg-white/10 text-white border border-white/35',
+      success: 'bg-white/15 text-white border border-white/45',
+      warning: 'bg-white/10 text-white/90 border border-white/30',
+      error: 'bg-white/5 text-red-400 border border-red-400/40',
+      gray: 'bg-black text-white/65 border border-white/15',
     };
 
     const sizes = {
-      sm: 'px-2.5 py-0.5 text-xs',
-      md: 'px-3 py-1 text-xs',
-      lg: 'px-3.5 py-1 text-sm',
+      sm: 'px-2 py-0.5 text-[10px]',
+      md: 'px-2.5 py-1 text-[11px]',
+      lg: 'px-3 py-1 text-xs',
     };
 
     return (
       <span
         ref={ref}
         className={cn(
-          'inline-flex items-center font-medium rounded-full',
+          'inline-flex items-center font-mono uppercase tracking-[0.14em] rounded-none',
           variants[variant],
           sizes[size],
           className

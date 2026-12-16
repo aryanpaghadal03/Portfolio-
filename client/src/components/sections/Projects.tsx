@@ -3,7 +3,7 @@ import { ExternalLink, Search, AlertCircle, RefreshCw, X, ArrowUpRight } from 'l
 import { GithubIcon } from '../ui/SocialIcons';
 import Button from '../ui/Button';
 import Badge from '../ui/Badge';
-import Card from '../ui/Card';
+import CornerFrame from '../ui/CornerFrame';
 import { useProjects } from '../../hooks/usePortfolio';
 import type { Project } from '../../types';
 
@@ -46,29 +46,33 @@ function Projects() {
   });
 
   return (
-    <section id="projects" className="section bg-[#0a0a0b] border-t border-zinc-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
+    <section id="projects" className="section border-t border-white/10 bg-black">
+      <div className="container">
+        <div className="mx-auto max-w-6xl">
+          {/* Header */}
           <div className="mb-10">
-            <span className="section-eyebrow mb-2">Projects</span>
+            <span className="section-eyebrow">02 // Portfolio</span>
             <h2 className="section-title">Selected Work</h2>
             <p className="section-subtitle">
-              Full-stack web platforms, Android mobile applications, and desktop tools. Select any card to read more.
+              Full-stack web platforms, Android mobile applications, and desktop tools. Select any record to inspect details.
             </p>
           </div>
 
           {/* Filter & Search Bar */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
-            <div className="flex flex-wrap justify-center md:justify-start gap-2" role="group" aria-label="Project categories">
+          <div className="mb-10 flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
+            <div
+              className="flex flex-wrap gap-px border border-white/15 bg-white/15"
+              role="group"
+              aria-label="Project categories"
+            >
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
                     activeCategory === category
-                      ? 'bg-amber-500 text-zinc-950 font-semibold'
-                      : 'bg-[#121215] text-zinc-400 border border-zinc-800 hover:text-zinc-100 hover:border-zinc-700'
+                      ? 'bg-white text-black font-medium'
+                      : 'bg-black text-white/60 hover:bg-white/[0.05] hover:text-white'
                   }`}
                   aria-pressed={activeCategory === category}
                 >
@@ -78,7 +82,7 @@ function Projects() {
             </div>
 
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
               <input
                 type="search"
                 value={searchTerm}
@@ -92,38 +96,38 @@ function Projects() {
 
           {/* Loading State */}
           {isLoading && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 md:grid-cols-2">
               {[1, 2, 3, 4].map((n) => (
-                <Card key={n} className="h-96 animate-pulse p-0 overflow-hidden">
-                  <div className="aspect-video bg-zinc-900" />
-                  <div className="p-6 space-y-4">
-                    <div className="h-6 bg-zinc-900 rounded w-3/4" />
-                    <div className="h-12 bg-zinc-900 rounded" />
+                <div key={n} className="h-96 animate-pulse bg-black p-6">
+                  <div className="aspect-video bg-white/[0.04]" />
+                  <div className="mt-5 space-y-3">
+                    <div className="h-5 w-3/4 bg-white/[0.05]" />
+                    <div className="h-12 bg-white/[0.03]" />
                   </div>
-                </Card>
+                </div>
               ))}
             </div>
           )}
 
           {/* Error State */}
           {isError && (
-            <Card className="max-w-md mx-auto text-center p-8">
-              <AlertCircle className="w-10 h-10 text-red-400 mx-auto mb-3" />
-              <h3 className="text-lg font-semibold text-zinc-100 mb-2">Unable to load projects</h3>
-              <p className="text-sm text-zinc-400 mb-4">
+            <CornerFrame className="mx-auto max-w-md p-8 text-center">
+              <AlertCircle className="mx-auto mb-3 h-8 w-8 text-white/75" />
+              <h3 className="mb-2 text-lg font-medium text-white">Unable to load projects</h3>
+              <p className="mb-5 text-sm text-white/60">
                 Could not reach the backend API. Make sure the Express server is running.
               </p>
               <Button variant="outline" size="sm" onClick={() => refetch()}>
-                <RefreshCw className="w-4 h-4" />
+                <RefreshCw className="h-3.5 w-3.5" />
                 Retry
               </Button>
-            </Card>
+            </CornerFrame>
           )}
 
           {/* Empty State */}
           {!isLoading && !isError && filteredProjects.length === 0 && (
-            <Card className="max-w-md mx-auto text-center p-8">
-              <p className="text-zinc-300">No projects match your current filter.</p>
+            <CornerFrame className="mx-auto max-w-md p-8 text-center">
+              <p className="text-sm text-white/70">No projects match your current filter.</p>
               {activeCategory !== 'All' || searchTerm ? (
                 <Button
                   variant="outline"
@@ -137,98 +141,101 @@ function Projects() {
                   Reset Filters
                 </Button>
               ) : null}
-            </Card>
+            </CornerFrame>
           )}
 
-          {/* Projects Grid */}
+          {/* 1px Hairline Projects Grid */}
           {!isLoading && !isError && filteredProjects.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredProjects.map((project) => (
-                <article key={project._id} className="group">
-                  <Card
-                    className="h-full overflow-hidden hover:border-amber-500/50 cursor-pointer flex flex-col"
-                    padding="none"
-                    onClick={() => setSelectedProject(project)}
-                  >
-                    <div className="relative aspect-[16/9] overflow-hidden bg-zinc-950 border-b border-zinc-800">
-                      {project.imageUrl ? (
-                        <img
-                          src={project.imageUrl}
-                          alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-zinc-900 text-zinc-100 font-bold text-xl px-4 text-center">
-                          {project.title}
-                        </div>
-                      )}
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
-                        {project.featured && (
-                          <Badge variant="primary" size="sm">Featured</Badge>
-                        )}
-                        <Badge variant="gray" size="sm" className="capitalize">
-                          {project.category}
-                        </Badge>
-                      </div>
-                      <div className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-zinc-950/90 border border-zinc-800 flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </div>
-                    </div>
-
-                    <div className="p-6 space-y-4 flex-1 flex flex-col">
-                      <h3 className="text-xl font-bold text-zinc-100 group-hover:text-amber-400 transition-colors">
+            <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 md:grid-cols-2">
+              {filteredProjects.map((project, idx) => (
+                <article
+                  key={project._id}
+                  onClick={() => setSelectedProject(project)}
+                  className="group flex h-full cursor-pointer flex-col bg-black transition-colors hover:bg-white/[0.03]"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden border-b border-white/15 bg-black">
+                    {project.imageUrl ? (
+                      <img
+                        src={project.imageUrl}
+                        alt={project.title}
+                        className="h-full w-full object-cover opacity-90 transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-black px-4 text-center text-lg font-light text-white">
                         {project.title}
-                      </h3>
-
-                      <p className="text-zinc-400 line-clamp-2 text-sm leading-relaxed">
-                        {project.shortDescription}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.slice(0, 5).map((tech) => (
-                          <span
-                            key={tech}
-                            className="font-mono text-xs px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                        {project.technologies.length > 5 && (
-                          <span className="font-mono text-xs px-2.5 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                            +{project.technologies.length - 5}
-                          </span>
-                        )}
                       </div>
+                    )}
 
-                      <div className="flex items-center gap-5 pt-4 mt-auto border-t border-zinc-800/80">
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-zinc-100 transition-colors"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <GithubIcon className="w-4 h-4" />
-                            Source Code
-                          </a>
-                        )}
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-sm font-medium text-amber-400 hover:text-amber-300 transition-colors"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Live Demo
-                          </a>
-                        )}
-                      </div>
+                    <div className="absolute left-3 top-3 flex items-center gap-2">
+                      <span className="border border-white/25 bg-black/85 px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] text-white/75">
+                        0{idx + 1}
+                      </span>
+                      {project.featured && (
+                        <Badge variant="primary" size="sm">Featured</Badge>
+                      )}
+                      <Badge variant="gray" size="sm" className="capitalize">
+                        {project.category}
+                      </Badge>
                     </div>
-                  </Card>
+
+                    <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center border border-white/30 bg-black/90 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col space-y-4 p-6 sm:p-7">
+                    <h3 className="text-xl font-normal tracking-tight text-white transition-colors group-hover:text-white/90">
+                      {project.title}
+                    </h3>
+
+                    <p className="line-clamp-2 text-sm leading-relaxed text-white/60">
+                      {project.shortDescription}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 5).map((tech) => (
+                        <span
+                          key={tech}
+                          className="border border-white/15 bg-black px-2.5 py-0.5 font-mono text-[11px] text-white/75"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 5 && (
+                        <span className="border border-white/25 bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-white">
+                          +{project.technologies.length - 5}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="mt-auto flex items-center gap-6 border-t border-white/10 pt-4">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/65 transition-colors hover:text-white"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <GithubIcon className="h-3.5 w-3.5" />
+                          Source Code
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white underline decoration-white/35 underline-offset-4 hover:decoration-white"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          Live Demo
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
@@ -239,95 +246,96 @@ function Projects() {
       {/* Project Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md animate-fade-in"
           onClick={() => setSelectedProject(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
         >
-          <div
-            className="bg-[#121215] border border-zinc-700 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+          <CornerFrame
+            className="max-h-[90vh] w-full max-w-4xl overflow-y-auto bg-black animate-scale-in"
           >
-            <div className="relative aspect-video bg-zinc-950 border-b border-zinc-800">
-              {selectedProject.imageUrl ? (
-                <img
-                  src={selectedProject.imageUrl}
-                  alt={selectedProject.title}
-                  className="w-full h-full object-cover rounded-t-xl"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-zinc-900 text-zinc-100 font-bold text-2xl">
-                  {selectedProject.title}
-                </div>
-              )}
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 rounded-lg bg-zinc-950/90 text-zinc-200 hover:bg-zinc-800 border border-zinc-700 transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+            <div onClick={(e) => e.stopPropagation()}>
+              <div className="relative aspect-video border-b border-white/15 bg-black">
+                {selectedProject.imageUrl ? (
+                  <img
+                    src={selectedProject.imageUrl}
+                    alt={selectedProject.title}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-black text-2xl font-light text-white">
+                    {selectedProject.title}
+                  </div>
+                )}
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="absolute right-4 top-4 border border-white/35 bg-black/90 p-2 text-white transition-colors hover:border-white hover:bg-white hover:text-black cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
 
-            <div className="p-6 sm:p-8 space-y-6">
-              <div>
-                <h2 id="project-modal-title" className="text-2xl sm:text-3xl font-bold text-zinc-50">
-                  {selectedProject.title}
-                </h2>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  <Badge variant="primary" size="sm" className="capitalize">
-                    {selectedProject.category}
-                  </Badge>
-                  {selectedProject.featured && (
-                    <Badge variant="warning" size="sm">Featured</Badge>
+              <div className="space-y-6 p-6 sm:p-8">
+                <div>
+                  <h2 id="project-modal-title" className="text-2xl font-light text-white sm:text-3xl">
+                    {selectedProject.title}
+                  </h2>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Badge variant="primary" size="sm" className="capitalize">
+                      {selectedProject.category}
+                    </Badge>
+                    {selectedProject.featured && (
+                      <Badge variant="warning" size="sm">Featured</Badge>
+                    )}
+                  </div>
+                </div>
+
+                <p className="text-base leading-relaxed text-white/75">
+                  {selectedProject.description}
+                </p>
+
+                <div>
+                  <h3 className="mb-3 font-mono text-[11px] uppercase tracking-[0.26em] text-white/50">
+                    Technologies Used
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProject.technologies.map((tech) => (
+                      <Badge key={tech} variant="primary">{tech}</Badge>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-4 border-t border-white/15 pt-5">
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary px-5 py-3"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <GithubIcon className="h-4 w-4" />
+                      View Source Code
+                    </a>
+                  )}
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary px-5 py-3"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Live Demo
+                    </a>
                   )}
                 </div>
               </div>
-
-              <p className="text-zinc-300 leading-relaxed text-base sm:text-lg">
-                {selectedProject.description}
-              </p>
-
-              <div>
-                <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-3">
-                  Technologies Used
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.technologies.map((tech) => (
-                    <Badge key={tech} variant="primary">{tech}</Badge>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-4 pt-4 border-t border-zinc-800">
-                {selectedProject.githubUrl && (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-secondary px-5 py-2.5"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <GithubIcon className="w-4 h-4" />
-                    View Source Code
-                  </a>
-                )}
-                {selectedProject.liveUrl && (
-                  <a
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary px-5 py-2.5"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    Live Demo
-                  </a>
-                )}
-              </div>
             </div>
-          </div>
+          </CornerFrame>
         </div>
       )}
     </section>

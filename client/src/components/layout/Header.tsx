@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useProfile } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
 
@@ -21,9 +21,10 @@ function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 30);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -45,89 +46,126 @@ function Header() {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled
-          ? 'bg-[#0a0a0b]/90 backdrop-blur-md border-b border-zinc-800'
-          : 'bg-[#0a0a0b]/70 backdrop-blur-sm border-b border-transparent'
-      }`}
-    >
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Brand */}
-          <Link
-            to="/"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-3 text-lg font-semibold tracking-tight text-zinc-100 hover:text-amber-400 transition-colors"
-            aria-label="Go to homepage"
+    <>
+      {/* Scroll-activated architectural hairline bar */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-x-0 top-0 z-40 h-16 transition-opacity duration-300 sm:h-[68px] ${
+          isScrolled ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div className="absolute inset-0 bg-black/85 backdrop-blur-md" />
+        <div className="absolute inset-x-5 bottom-0 flex items-center sm:inset-x-8">
+          <span className="h-2 w-px bg-white/50" />
+          <span className="h-px flex-1 bg-white/20" />
+          <span className="h-2 w-px bg-white/50" />
+        </div>
+      </div>
+
+      {/* Top-left corner brand */}
+      <Link
+        to="/"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Go to homepage"
+        className={`fixed left-5 z-[80] flex items-center gap-3 text-white transition-[top] duration-300 sm:left-8 ${
+          isScrolled ? 'top-2.5 sm:top-3' : 'top-5 sm:top-7'
+        }`}
+      >
+        <span className="flex h-10 w-10 items-center justify-center border border-white/35 bg-black/80 font-mono text-xs font-bold tracking-wider text-white sm:h-11 sm:w-11">
+          {profile?.initials || 'AP'}
+        </span>
+        <span className="hidden flex-col gap-1 leading-none min-[420px]:flex">
+          <span className="text-[15px] font-light uppercase tracking-[0.28em]">
+            {profile?.name ? profile.name.split(' ')[0] : 'ARYAN'}
+          </span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
+            {profile?.name && profile.name.split(' ').length > 1
+              ? profile.name.split(' ').slice(1).join(' ')
+              : 'Paghdal'}
+          </span>
+        </span>
+      </Link>
+
+      {/* Top-right desktop uppercase mono navigation */}
+      <nav
+        aria-label="Main navigation"
+        className={`fixed right-5 z-[80] hidden items-center gap-7 transition-[top,height] duration-300 sm:right-8 lg:flex ${
+          isScrolled ? 'top-2.5 sm:top-3 h-10 sm:h-11' : 'top-5 sm:top-7 h-10 sm:h-11'
+        }`}
+      >
+        {navLinks.map((link) => (
+          <button
+            key={link.href}
+            onClick={() => scrollToSection(link.href)}
+            className="font-mono text-[11px] uppercase tracking-[0.28em] text-white/60 transition-colors hover:text-white cursor-pointer"
           >
-            <span className="w-8 h-8 rounded-md bg-zinc-900 border border-zinc-700 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">
-              {profile?.initials || 'AP'}
-            </span>
-            <span>{profile?.name || 'Aryan Paghdal'}</span>
-          </Link>
+            {link.label}
+          </button>
+        ))}
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => scrollToSection(link.href)}
-                className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
-              >
-                {link.label}
-              </button>
-            ))}
+        <a
+          href={RESUME_DOWNLOAD_URL}
+          download="Aryan_Paghdal_Resume.pdf"
+          className="inline-flex items-center gap-2 border border-white/30 bg-black/75 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.24em] text-white transition-colors hover:border-white hover:bg-white hover:text-black"
+        >
+          <Download className="h-3.5 w-3.5" />
+          Resume
+        </a>
+      </nav>
 
-            <a
-              href={RESUME_DOWNLOAD_URL}
-              download="Aryan_Paghdal_Resume.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 hover:border-amber-500 hover:text-amber-400 text-sm font-medium transition-colors"
-            >
-              <Download className="w-4 h-4" />
-              Resume
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center gap-3">
-            <a
-              href={RESUME_DOWNLOAD_URL}
-              download="Aryan_Paghdal_Resume.pdf"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs font-medium"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Resume
-            </a>
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition-colors"
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMobileMenuOpen}
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+      {/* Mobile controls */}
+      <div className="lg:hidden">
+        <div
+          className={`fixed right-4 z-[85] flex items-center gap-3 transition-[top] duration-300 sm:right-6 ${
+            isScrolled ? 'top-3' : 'top-5 sm:top-7'
+          }`}
+        >
+          <a
+            href={RESUME_DOWNLOAD_URL}
+            download="Aryan_Paghdal_Resume.pdf"
+            className="inline-flex items-center gap-1.5 border border-white/30 bg-black/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white"
+          >
+            <Download className="h-3 w-3" />
+            Resume
+          </a>
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
+            className="flex h-10 w-10 flex-col items-center justify-center gap-[7px] border border-white/25 bg-black/80 cursor-pointer"
+          >
+            <span
+              className={`block h-px w-5 bg-white transition-transform duration-300 ${
+                isMobileMenuOpen ? 'translate-y-[4px] rotate-45' : ''
+              }`}
+            />
+            <span
+              className={`block h-px w-5 bg-white transition-transform duration-300 ${
+                isMobileMenuOpen ? '-translate-y-[4px] -rotate-45' : ''
+              }`}
+            />
+          </button>
         </div>
 
-        {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden py-4 bg-[#121215] border-t border-zinc-800 animate-slide-down rounded-b-xl px-3 mb-2">
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
+          <div className="fixed inset-0 z-[75] flex flex-col justify-center bg-black/95 px-8 backdrop-blur-lg animate-fade-in">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-6 border-l border-white/20 pl-6">
+              {navLinks.map((link, idx) => (
                 <button
                   key={link.href}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-base font-medium text-zinc-300 hover:text-amber-400 hover:bg-zinc-900 rounded-lg transition-colors text-left px-3 py-2.5"
+                  className="flex items-baseline gap-4 text-left font-light text-2xl text-white/80 hover:text-white cursor-pointer"
                 >
-                  {link.label}
+                  <span className="font-mono text-xs text-white/40">0{idx + 1}</span>
+                  <span>{link.label}</span>
                 </button>
               ))}
-            </div>
+            </nav>
           </div>
         )}
-      </nav>
-    </header>
+      </div>
+    </>
   );
 }
 
