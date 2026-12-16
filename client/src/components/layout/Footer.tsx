@@ -3,12 +3,15 @@ import { Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, MailIcon } from '../ui/SocialIcons';
 import { useProfile } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
+import { formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
   const { data: profile } = useProfile();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const displayName = formatProfileName(profile?.name);
 
   const scrollToSection = (href: string) => {
     if (location.pathname !== '/') {
@@ -43,17 +46,16 @@ function Footer() {
   ].filter((item): item is NonNullable<typeof item> => item !== null);
 
   return (
-    <footer className="relative z-20 border-t border-white/15 bg-black">
+    <footer className="relative z-20 border-t border-white/15 bg-black/65 backdrop-blur-md">
       <div className="container py-14 sm:py-16">
         <div className="grid gap-10 md:grid-cols-12">
-          {/* Identity */}
           <div className="md:col-span-5 space-y-4">
             <Link to="/" className="inline-flex items-center gap-3 text-white">
-              <span className="flex h-8 w-8 items-center justify-center border border-white/30 bg-black font-mono text-xs font-bold">
+              <span className="flex h-8 w-8 items-center justify-center border border-white/30 bg-black/75 font-mono text-xs font-bold">
                 {profile?.initials || 'AP'}
               </span>
               <span className="text-base font-light uppercase tracking-[0.26em]">
-                {profile?.name || 'Aryan Paghdal'}
+                {displayName}
               </span>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-white/60">
@@ -62,7 +64,7 @@ function Footer() {
             </p>
             <a
               href={RESUME_DOWNLOAD_URL}
-              download="Aryan_Paghdal_Resume.pdf"
+              download={RESUME_DOWNLOAD_FILENAME}
               className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-white underline decoration-white/35 underline-offset-4 hover:decoration-white"
             >
               <Download className="h-3.5 w-3.5" />
@@ -70,7 +72,6 @@ function Footer() {
             </a>
           </div>
 
-          {/* Sections */}
           <nav aria-label="Footer navigation" className="md:col-span-3">
             <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-white/45">
               Index
@@ -96,7 +97,6 @@ function Footer() {
             </ul>
           </nav>
 
-          {/* Direct Links */}
           <div className="md:col-span-4">
             <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-white/45">
               Channels
@@ -108,7 +108,7 @@ function Footer() {
                   href={social.href}
                   target={social.href.startsWith('http') ? '_blank' : undefined}
                   rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="group flex items-center justify-between bg-black p-3.5 text-white/75 transition-colors hover:bg-white/[0.05] hover:text-white"
+                  className="group flex items-center justify-between bg-black/75 p-3.5 text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white"
                   aria-label={social.label}
                 >
                   <span className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em]">
@@ -124,7 +124,7 @@ function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
-            © {currentYear} {profile?.name || 'Aryan Paghdal'} — All rights reserved.
+            © {currentYear} {displayName} — All rights reserved.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
             {profile?.location || 'Surat, Gujarat, India'}

@@ -3,6 +3,7 @@ import CornerFrame from '../ui/CornerFrame';
 import { TechLogo } from '../ui/TechLogo';
 import { useProfile, useSkills } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
+import { filterProfileStats, formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
 
 const iconMap: Record<string, typeof Code> = {
   code: Code,
@@ -20,15 +21,17 @@ function About() {
   const { data: profile, isLoading: profileLoading } = useProfile();
   const { data: skills = [] } = useSkills();
 
+  const displayName = formatProfileName(profile?.name);
+  const stats = filterProfileStats(profile?.stats);
+
   const topSkills = [...skills]
     .sort((a, b) => b.proficiency - a.proficiency)
     .slice(0, 6);
 
   return (
-    <section id="about" className="section bg-black">
+    <section id="about" className="section">
       <div className="container">
-        <CornerFrame className="mx-auto max-w-6xl p-6 sm:p-10 lg:p-12">
-          {/* Eyebrow + Title */}
+        <CornerFrame className="mx-auto max-w-6xl p-6 sm:p-10 lg:p-12 bg-black/55 backdrop-blur-lg">
           <div className="mb-10">
             <span className="section-eyebrow">01 // Overview</span>
             <h2 className="section-title">
@@ -50,17 +53,14 @@ function About() {
             </div>
           ) : (
             <div className="grid items-start gap-10 lg:grid-cols-12">
-              {/* Left Column: Identity, Bio, Stats, Resume */}
               <div className="lg:col-span-5 space-y-6">
-                <div className="border border-white/15 bg-black p-6 space-y-5">
+                <div className="border border-white/15 bg-black/60 p-6 space-y-5 backdrop-blur-sm">
                   <div className="flex items-center gap-4 border-b border-white/15 pb-5">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-white/30 bg-black font-mono text-lg font-bold text-white">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-white/30 bg-black/70 font-mono text-lg font-bold text-white">
                       {profile?.initials || 'AP'}
                     </div>
                     <div>
-                      <h3 className="text-lg font-medium text-white">
-                        {profile?.name || 'Aryan Paghdal'}
-                      </h3>
+                      <h3 className="text-lg font-medium text-white">{displayName}</h3>
                       <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
                         {profile?.location || 'Surat, Gujarat, India'}
                       </p>
@@ -74,13 +74,15 @@ function About() {
                   </div>
                 </div>
 
-                {/* Stats 1px hairline grid */}
-                {profile?.stats && profile.stats.length > 0 && (
+                {stats.length > 0 && (
                   <div className="grid grid-cols-2 gap-px border border-white/15 bg-white/15">
-                    {profile.stats.map((stat) => {
+                    {stats.map((stat) => {
                       const Icon = iconMap[stat.icon] || Code;
                       return (
-                        <div key={stat.label} className="bg-black p-5 transition-colors hover:bg-white/[0.03]">
+                        <div
+                          key={stat.label}
+                          className="bg-black/65 p-5 backdrop-blur-sm transition-colors hover:bg-white/[0.05] sm:last:odd:col-span-2"
+                        >
                           <Icon className="mb-3 h-4 w-4 text-white/60" />
                           <div className="text-2xl font-light tracking-tight text-white tabular-nums">
                             {stat.value}
@@ -94,11 +96,10 @@ function About() {
                   </div>
                 )}
 
-                {/* Resume Actions */}
                 <div className="flex flex-wrap gap-3">
                   <a
                     href={RESUME_DOWNLOAD_URL}
-                    download="Aryan_Paghdal_Resume.pdf"
+                    download={RESUME_DOWNLOAD_FILENAME}
                     className="btn btn-primary flex-1 px-5 py-3.5"
                   >
                     <Download className="h-3.5 w-3.5" />
@@ -119,7 +120,6 @@ function About() {
                 </div>
               </div>
 
-              {/* Right Column: Capabilities (SLX 1px Grid) + Core Skills */}
               <div className="lg:col-span-7 space-y-8">
                 {profile?.whatIDo && profile.whatIDo.length > 0 && (
                   <div>
@@ -130,8 +130,8 @@ function About() {
                       {profile.whatIDo.map((item) => {
                         const Icon = iconMap[item.icon] || Code;
                         return (
-                          <li key={item.title} className="bg-black sm:last:odd:col-span-2">
-                            <div className="group h-full p-5 transition-colors hover:bg-white/[0.04]">
+                          <li key={item.title} className="bg-black/65 backdrop-blur-sm sm:last:odd:col-span-2">
+                            <div className="group h-full p-5 transition-colors hover:bg-white/[0.05]">
                               <div className="flex items-center justify-between gap-3">
                                 <span className="flex items-center gap-2.5 text-[16px] font-normal text-white">
                                   <Icon className="h-4 w-4 text-white/55" />
@@ -165,7 +165,7 @@ function About() {
                     {topSkills.map((skill) => (
                       <div
                         key={skill._id}
-                        className="flex items-center justify-between gap-3 bg-black px-4 py-3.5 transition-colors hover:bg-white/[0.04]"
+                        className="flex items-center justify-between gap-3 bg-black/65 px-4 py-3.5 backdrop-blur-sm transition-colors hover:bg-white/[0.05]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <TechLogo name={skill.name} className="h-4 w-4 shrink-0" />
@@ -180,7 +180,7 @@ function About() {
                 </div>
 
                 {profile?.currentFocus && (
-                  <div className="border-l border-white/45 bg-white/[0.02] p-5">
+                  <div className="border-l border-white/45 bg-white/[0.03] p-5 backdrop-blur-sm">
                     <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">
                       Current Focus
                     </p>

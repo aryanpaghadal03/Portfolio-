@@ -2,6 +2,7 @@ import { Building2, MapPin, Calendar, GraduationCap, Award, Globe } from 'lucide
 import Badge from '../ui/Badge';
 import CornerFrame from '../ui/CornerFrame';
 import { useExperience, useProfile } from '../../hooks/usePortfolio';
+import { cleanEducationDetail } from '../../utils/profileFormat';
 import type { ExperienceType } from '../../types';
 
 const typeIcons: Record<ExperienceType, typeof Building2> = {
@@ -35,10 +36,9 @@ function Experience() {
   };
 
   return (
-    <section id="experience" className="section border-t border-white/10 bg-black">
+    <section id="experience" className="section border-t border-white/10">
       <div className="container">
         <div className="mx-auto max-w-6xl">
-          {/* Header */}
           <div className="mb-12">
             <span className="section-eyebrow">03 // Credentials</span>
             <h2 className="section-title">Journey &amp; Education</h2>
@@ -47,28 +47,27 @@ function Experience() {
             </p>
           </div>
 
-          {/* Timeline */}
           <div className="max-w-4xl">
             {isLoading ? (
               <div className="space-y-6 animate-pulse">
                 {[1, 2].map((n) => (
-                  <div key={n} className="h-44 border border-white/15 bg-black" />
+                  <div key={n} className="h-44 border border-white/15 bg-black/50" />
                 ))}
               </div>
             ) : (
               <div className="relative">
-                <div className="absolute bottom-2 left-4 top-2 w-px bg-white/20" />
+                <div className="absolute bottom-2 left-4 top-2 w-px bg-white/25" />
 
                 {experiences.map((exp) => {
                   const TypeIcon = typeIcons[exp.type] || Building2;
 
                   return (
                     <div key={exp._id} className="relative pb-10 pl-12 last:pb-0">
-                      <div className="absolute left-0 top-1.5 flex h-8 w-8 items-center justify-center border border-white/35 bg-black">
+                      <div className="absolute left-0 top-1.5 flex h-8 w-8 items-center justify-center border border-white/40 bg-black/75 backdrop-blur-sm">
                         <TypeIcon className="h-4 w-4 text-white" />
                       </div>
 
-                      <CornerFrame className="p-6 sm:p-7">
+                      <CornerFrame className="p-6 sm:p-7 bg-black/60 backdrop-blur-lg">
                         <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                           <div>
                             <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
@@ -103,7 +102,7 @@ function Experience() {
                           {exp.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="border border-white/15 bg-black px-2.5 py-0.5 font-mono text-[11px] text-white/75"
+                              className="border border-white/15 bg-black/60 px-2.5 py-0.5 font-mono text-[11px] text-white/80"
                             >
                               {tech}
                             </span>
@@ -117,13 +116,12 @@ function Experience() {
             )}
           </div>
 
-          {/* Education & Certifications */}
           {(profile?.education?.length || profile?.certifications?.length) && (
             <div className="mt-14 grid gap-px border border-white/15 bg-white/15 md:grid-cols-2">
               {profile?.education && profile.education.length > 0 && (
-                <div className="bg-black p-7 sm:p-8">
+                <div className="bg-black/60 p-7 backdrop-blur-lg sm:p-8">
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center border border-white/25 bg-black">
+                    <div className="flex h-9 w-9 items-center justify-center border border-white/25 bg-black/70">
                       <GraduationCap className="h-4 w-4 text-white" />
                     </div>
                     <h3 className="font-mono text-xs uppercase tracking-[0.26em] text-white">
@@ -131,24 +129,27 @@ function Experience() {
                     </h3>
                   </div>
                   <div className="space-y-5">
-                    {profile.education.map((edu, idx) => (
-                      <div key={idx} className="border-l border-white/35 pl-4">
-                        <h4 className="font-medium text-white">{edu.degree}</h4>
-                        <p className="mt-0.5 text-sm text-white/70">{edu.institution}</p>
-                        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
-                          {edu.period}
-                          {edu.detail ? ` • ${edu.detail}` : ''}
-                        </p>
-                      </div>
-                    ))}
+                    {profile.education.map((edu, idx) => {
+                      const cleanDetail = cleanEducationDetail(edu.detail);
+                      return (
+                        <div key={idx} className="border-l border-white/35 pl-4">
+                          <h4 className="font-medium text-white">{edu.degree}</h4>
+                          <p className="mt-0.5 text-sm text-white/70">{edu.institution}</p>
+                          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+                            {edu.period}
+                            {cleanDetail ? ` • ${cleanDetail}` : ''}
+                          </p>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}
 
               {profile?.certifications && profile.certifications.length > 0 && (
-                <div className="bg-black p-7 sm:p-8">
+                <div className="bg-black/60 p-7 backdrop-blur-lg sm:p-8">
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center border border-white/25 bg-black">
+                    <div className="flex h-9 w-9 items-center justify-center border border-white/25 bg-black/70">
                       <Award className="h-4 w-4 text-white" />
                     </div>
                     <h3 className="font-mono text-xs uppercase tracking-[0.26em] text-white">

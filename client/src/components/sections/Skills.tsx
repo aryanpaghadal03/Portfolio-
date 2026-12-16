@@ -45,10 +45,9 @@ function Skills() {
     groupedCategories.find((c) => c.id === activeCategory) || groupedCategories[0];
 
   return (
-    <section id="skills" className="section border-t border-white/10 bg-black">
+    <section id="skills" className="section border-t border-white/10">
       <div className="container">
         <div className="mx-auto max-w-6xl">
-          {/* Header */}
           <div className="mb-10">
             <span className="section-eyebrow">04 // Technical Stack</span>
             <h2 className="section-title">Tools &amp; Architecture</h2>
@@ -60,14 +59,13 @@ function Skills() {
           {isLoading || !currentCategory ? (
             <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3 animate-pulse">
               {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div key={n} className="h-20 bg-black" />
+                <div key={n} className="h-20 bg-black/55" />
               ))}
             </div>
           ) : (
             <>
-              {/* Monochrome Category Tabs */}
               <div
-                className="mb-8 flex flex-wrap gap-px border border-white/15 bg-white/15 w-fit"
+                className="mb-8 flex flex-wrap gap-px border border-white/15 bg-white/15 w-fit backdrop-blur-md"
                 role="tablist"
                 aria-label="Skill categories"
               >
@@ -83,7 +81,7 @@ function Skills() {
                       className={`inline-flex items-center gap-2 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-white text-black font-medium'
-                          : 'bg-black text-white/60 hover:bg-white/[0.05] hover:text-white'
+                          : 'bg-black/65 text-white/65 hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -93,14 +91,13 @@ function Skills() {
                 })}
               </div>
 
-              {/* Active Category 1px Grid with Tech Logos */}
               <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
                 {currentCategory.skills.map((skill) => (
                   <div
                     key={skill._id}
-                    className="flex items-center gap-4 bg-black p-4 transition-colors hover:bg-white/[0.04]"
+                    className="flex items-center gap-4 bg-black/60 p-4 backdrop-blur-md transition-colors hover:bg-white/[0.05]"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 bg-black">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 bg-black/70">
                       <TechLogo name={skill.name} className="h-5 w-5" />
                     </div>
                     <h4 className="truncate text-sm font-medium text-white">{skill.name}</h4>
@@ -108,18 +105,17 @@ function Skills() {
                 ))}
               </div>
 
-              {/* All Categories Overview 1px Grid */}
               <div className="mt-14">
-                <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.26em] text-white/50">
+                <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.26em] text-white/55">
                   Full Matrix
                 </h3>
                 <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
                   {groupedCategories.map((category) => {
                     const Icon = category.icon;
                     return (
-                      <div key={category.id} className="bg-black p-6">
+                      <div key={category.id} className="bg-black/60 p-6 backdrop-blur-md">
                         <div className="mb-4 flex items-center gap-3.5">
-                          <div className="flex h-9 w-9 items-center justify-center border border-white/20 bg-black">
+                          <div className="flex h-9 w-9 items-center justify-center border border-white/20 bg-black/70">
                             <Icon className="h-4 w-4 text-white" />
                           </div>
                           <div>
@@ -133,7 +129,7 @@ function Skills() {
                           {category.skills.slice(0, 8).map((skill) => (
                             <span
                               key={skill._id}
-                              className="inline-flex items-center gap-1.5 border border-white/15 bg-black px-2.5 py-1 font-mono text-[11px] text-white/80"
+                              className="inline-flex items-center gap-1.5 border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[11px] text-white/80"
                             >
                               <TechLogo name={skill.name} className="h-3.5 w-3.5" />
                               {skill.name}

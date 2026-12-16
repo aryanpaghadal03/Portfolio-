@@ -5,6 +5,7 @@ import Button from '../ui/Button';
 import CornerFrame from '../ui/CornerFrame';
 import { useExperience, useProfile, useProjects, useSkills } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
+import { formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
 
 interface ConsoleReply {
   question: string;
@@ -28,6 +29,8 @@ function Hero() {
 
   const [query, setQuery] = useState('');
   const [reply, setReply] = useState<ConsoleReply | null>(null);
+
+  const displayName = formatProfileName(profile?.name);
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -119,7 +122,7 @@ function Hero() {
 
     setReply({
       question: q,
-      answer: `${profile?.name || 'Aryan Paghdal'} — ${
+      answer: `${displayName} — ${
         profile?.headline || 'Full Stack MERN Developer & MCA Student'
       }. Ask about MERN projects, technical stack, IBM SkillsBuild internship, or download my resume above.`,
       actionLabel: 'Read Overview →',
@@ -157,7 +160,7 @@ function Hero() {
     ? profile.heroTechStack
     : ['MongoDB', 'Express.js', 'React', 'Node.js', 'TypeScript', 'Tailwind CSS'];
 
-  const lineOne = `${profile?.name || 'Aryan Paghdal'}.`;
+  const lineOne = `${displayName}.`;
   const lineTwo = 'MERN & AI Systems.';
 
   return (
@@ -196,7 +199,7 @@ function Hero() {
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-[60ch] text-[15px] leading-relaxed text-white/70">
+              <p className="mt-5 max-w-[60ch] text-[15px] leading-relaxed text-white/75">
                 {profile?.tagline ||
                   'Master of Computer Applications (MCA) student building full-stack MERN platforms, AI-powered dashboards, and responsive digital experiences.'}
               </p>
@@ -206,7 +209,7 @@ function Hero() {
             <div className="space-y-3">
               <form
                 onSubmit={handleSubmit}
-                className="flex items-center gap-4 border border-white/30 bg-black/75 px-5 py-3.5 backdrop-blur-md transition-colors focus-within:border-white/70"
+                className="flex items-center gap-4 border border-white/30 bg-black/65 px-5 py-3.5 backdrop-blur-md transition-colors focus-within:border-white/75"
               >
                 <span className="h-2 w-2 shrink-0 rounded-full bg-white/80" />
                 <div className="relative min-w-0 flex-1">
@@ -216,8 +219,8 @@ function Hero() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Ask about projects, MERN stack, experience, or contact..."
-                    aria-label="Ask about Aryan Paghdal"
-                    className="w-full bg-transparent text-[15px] text-white placeholder:text-white/40 focus:outline-none"
+                    aria-label={`Ask about ${displayName}`}
+                    className="w-full bg-transparent text-[15px] text-white placeholder:text-white/45 focus:outline-none"
                   />
                 </div>
                 <button
@@ -237,7 +240,7 @@ function Hero() {
                       setQuery(item);
                       answerQuery(item);
                     }}
-                    className="border border-white/15 bg-black/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
+                    className="border border-white/20 bg-black/55 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/65 backdrop-blur-sm transition-colors hover:border-white/60 hover:text-white cursor-pointer"
                   >
                     {item}
                   </button>
@@ -245,7 +248,7 @@ function Hero() {
               </div>
 
               {reply && (
-                <CornerFrame className="p-4 bg-black/90 animate-fade-in">
+                <CornerFrame className="p-4 bg-black/75 backdrop-blur-xl animate-fade-in">
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1.5">
                       <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
@@ -284,8 +287,8 @@ function Hero() {
 
               <a
                 href={RESUME_DOWNLOAD_URL}
-                download="Aryan_Paghdal_Resume.pdf"
-                className="btn btn-outline px-5 py-3.5"
+                download={RESUME_DOWNLOAD_FILENAME}
+                className="btn btn-outline px-5 py-3.5 backdrop-blur-sm"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download Resume
@@ -298,7 +301,7 @@ function Hero() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary px-5 py-3.5"
+                className="btn btn-secondary px-5 py-3.5 backdrop-blur-sm"
               >
                 <Eye className="h-3.5 w-3.5" />
                 View PDF
@@ -311,7 +314,7 @@ function Hero() {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="flex h-10 w-10 items-center justify-center border border-white/20 bg-black/75 text-white/75 transition-colors hover:border-white hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center border border-white/25 bg-black/60 text-white/80 backdrop-blur-sm transition-colors hover:border-white hover:text-white"
                     aria-label={social.label}
                   >
                     <social.icon className="h-4 w-4" />
@@ -321,9 +324,9 @@ function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Corner-Bracketed Quick Overview Spec */}
+          {/* Right Column: Translucent Corner-Bracketed Quick Overview */}
           <div className="lg:col-span-5">
-            <CornerFrame className="p-6 sm:p-8 space-y-6">
+            <CornerFrame className="p-6 sm:p-8 space-y-6 bg-black/55 backdrop-blur-lg">
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <span className="section-eyebrow">Quick Overview</span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
@@ -334,19 +337,19 @@ function Hero() {
 
               <dl className="space-y-4 text-sm">
                 <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
                     Degree
                   </dt>
                   <dd className="text-right font-medium text-white">MCA (Pursuing) • VNSGU</dd>
                 </div>
                 <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
                     Undergraduate
                   </dt>
                   <dd className="text-right font-medium text-white">BCA</dd>
                 </div>
                 <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
                     Internship
                   </dt>
                   <dd className="text-right font-medium text-white">
@@ -354,14 +357,14 @@ function Hero() {
                   </dd>
                 </div>
                 <div className="flex items-start justify-between gap-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
                     Core Stack
                   </dt>
                   <dd className="flex max-w-[250px] flex-wrap justify-end gap-1.5">
                     {techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="border border-white/20 bg-black px-2 py-0.5 font-mono text-[11px] text-white/80"
+                        className="border border-white/20 bg-black/60 px-2 py-0.5 font-mono text-[11px] text-white/85"
                       >
                         {tech}
                       </span>
@@ -373,12 +376,6 @@ function Hero() {
           </div>
         </div>
       </div>
-
-      {/* Smooth transition gradient into black sections */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-black"
-      />
     </section>
   );
 }

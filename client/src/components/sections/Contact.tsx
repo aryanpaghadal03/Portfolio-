@@ -80,10 +80,9 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="section border-t border-white/10 bg-black">
+    <section id="contact" className="section border-t border-white/10">
       <div className="container">
         <div className="mx-auto max-w-6xl">
-          {/* Header */}
           <div className="mb-12">
             <span className="section-eyebrow">05 // Contact</span>
             <h2 className="section-title">Initiate A Conversation</h2>
@@ -93,9 +92,8 @@ function Contact() {
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
-            {/* Direct Channels */}
             <div className="lg:col-span-5 space-y-6">
-              <CornerFrame className="p-6 sm:p-7 space-y-6">
+              <CornerFrame className="p-6 sm:p-7 space-y-6 bg-black/60 backdrop-blur-lg">
                 <div>
                   <h3 className="font-mono text-xs uppercase tracking-[0.24em] text-white">
                     Direct Coordinates
@@ -111,9 +109,9 @@ function Contact() {
                       <a
                         key={item.label}
                         href={item.href}
-                        className="flex items-center gap-4 bg-black p-4 transition-colors hover:bg-white/[0.04]"
+                        className="flex items-center gap-4 bg-black/70 p-4 transition-colors hover:bg-white/[0.05]"
                       >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/20 bg-black">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/20 bg-black/75">
                           <item.icon className="h-4 w-4 text-white" />
                         </div>
                         <div className="min-w-0">
@@ -124,8 +122,8 @@ function Contact() {
                         </div>
                       </a>
                     ) : (
-                      <div key={item.label} className="flex items-center gap-4 bg-black p-4">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/20 bg-black">
+                      <div key={item.label} className="flex items-center gap-4 bg-black/70 p-4">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/20 bg-black/75">
                           <item.icon className="h-4 w-4 text-white" />
                         </div>
                         <div>
@@ -147,7 +145,7 @@ function Contact() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex h-9 w-9 items-center justify-center border border-white/20 bg-black text-white/75 transition-colors hover:border-white hover:text-white"
+                        className="flex h-9 w-9 items-center justify-center border border-white/20 bg-black/75 text-white/75 transition-colors hover:border-white hover:text-white"
                         aria-label={social.label}
                       >
                         <social.icon className="h-4 w-4" />
@@ -161,7 +159,7 @@ function Contact() {
                 </div>
               </CornerFrame>
 
-              <CornerFrame className="p-6 sm:p-7">
+              <CornerFrame className="p-6 sm:p-7 bg-black/60 backdrop-blur-lg">
                 <h3 className="font-mono text-xs uppercase tracking-[0.24em] text-white">
                   Direct Mail Client
                 </h3>
@@ -175,9 +173,8 @@ function Contact() {
               </CornerFrame>
             </div>
 
-            {/* Contact Form */}
             <div className="lg:col-span-7">
-              <CornerFrame className="h-full p-6 sm:p-8">
+              <CornerFrame className="h-full p-6 sm:p-8 bg-black/60 backdrop-blur-lg">
                 <h3 className="mb-6 font-mono text-xs uppercase tracking-[0.24em] text-white">
                   Send a Message
                 </h3>

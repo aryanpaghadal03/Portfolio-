@@ -60,7 +60,7 @@ function IntroPreloader() {
         />
       </span>
       <span className="absolute left-6 top-6 font-mono text-xs uppercase tracking-[0.3em] text-white/70 sm:left-10">
-        Aryan Paghdal
+        Aryan Paghadal
       </span>
       <span className="absolute bottom-4 left-6 text-[24vw] font-bold leading-none tracking-tight text-white/90 tabular-nums sm:left-10 sm:text-[17vw]">
         {progress}%

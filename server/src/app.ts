@@ -100,7 +100,7 @@ app.get('/api/resume', async (_req, res) => {
       if (upstream.ok) {
         const arrayBuf = await upstream.arrayBuffer();
         res.setHeader('Content-Type', 'application/pdf');
-        res.setHeader('Content-Disposition', 'attachment; filename="Aryan_Paghdal_Resume.pdf"');
+        res.setHeader('Content-Disposition', 'attachment; filename="Aryan_Paghadal_Resume.pdf"');
         res.send(Buffer.from(arrayBuf));
         return;
       }
@@ -119,7 +119,7 @@ app.get('/api/resume', async (_req, res) => {
     res.status(404).json({ success: false, message: 'Resume file not found' });
     return;
   }
-  res.download(resumePath, 'Aryan_Paghdal_Resume.pdf');
+  res.download(resumePath, 'Aryan_Paghadal_Resume.pdf');
 });
 
 app.use('/api/projects', projectRoutes);

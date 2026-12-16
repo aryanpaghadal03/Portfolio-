@@ -5,9 +5,38 @@ import { Profile } from '../models/Profile.js';
 
 export const seedDatabase = async (): Promise<void> => {
   const profileCount = await Profile.countDocuments();
+  if (profileCount > 0) {
+    const existing = await Profile.findOne();
+    if (existing) {
+      let dirty = false;
+      if (existing.name === 'Aryan Paghdal') {
+        existing.name = 'Aryan Paghadal';
+        dirty = true;
+      }
+      if (existing.stats?.some((s) => s.value === '86.4%' || s.label === 'BCA Score')) {
+        existing.stats = existing.stats.map((s) =>
+          s.value === '86.4%' || s.label === 'BCA Score'
+            ? { value: 'BCA', label: 'Completed 2025', icon: 'award' }
+            : s
+        );
+        dirty = true;
+      }
+      if (existing.education?.some((e) => e.detail?.includes('86.4'))) {
+        existing.education = existing.education.map((e) =>
+          e.detail?.includes('86.4')
+            ? { ...e, detail: 'Computer Applications & Software Development' }
+            : e
+        );
+        dirty = true;
+      }
+      if (dirty) {
+        await existing.save();
+      }
+    }
+  }
   if (profileCount === 0) {
     await Profile.create({
-      name: 'Aryan Paghdal',
+      name: 'Aryan Paghadal',
       initials: 'AP',
       headline: 'Full Stack MERN Developer & MCA Student',
       roles: [
@@ -38,7 +67,7 @@ export const seedDatabase = async (): Promise<void> => {
       heroTechStack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'TypeScript', 'Tailwind CSS'],
       stats: [
         { value: '4+', label: 'Major Projects', icon: 'code' },
-        { value: '86.4%', label: 'BCA Score', icon: 'award' },
+        { value: 'BCA', label: 'Completed 2025', icon: 'award' },
         { value: '15+', label: 'Technologies', icon: 'layers' },
         { value: 'IBM', label: 'Gen AI & Cloud Intern', icon: 'sparkles' },
       ],
@@ -75,7 +104,7 @@ export const seedDatabase = async (): Promise<void> => {
           degree: 'Bachelor of Computer Applications (BCA)',
           institution: 'A.R. Bhatt Computer Science College (Una)',
           period: '2025',
-          detail: 'Percentage: 86.4%',
+          detail: 'Computer Applications & Software Development',
         },
         {
           degree: '10th and 12th Standard',

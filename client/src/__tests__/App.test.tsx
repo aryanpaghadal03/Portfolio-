@@ -54,7 +54,7 @@ describe('Portfolio App', () => {
     vi.clearAllMocks();
 
     vi.mocked(profileApi.get).mockResolvedValue({
-      name: 'Aryan Paghdal',
+      name: 'Aryan Paghadal',
       initials: 'AP',
       headline: 'Full Stack MERN Developer & MCA Student',
       roles: ['MERN Stack Developer'],
@@ -146,7 +146,7 @@ describe('Portfolio App', () => {
 
     const downloadLinks = screen.getAllByRole('link', { name: /Download Resume/i });
     expect(downloadLinks[0]).toHaveAttribute('href', '/api/resume');
-    expect(downloadLinks[0]).toHaveAttribute('download', 'Aryan_Paghdal_Resume.pdf');
+    expect(downloadLinks[0]).toHaveAttribute('download', 'Aryan_Paghadal_Resume.pdf');
 
     await waitFor(() => {
       expect(screen.getByText(/Friend's Brand/i)).toBeInTheDocument();

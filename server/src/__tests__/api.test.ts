@@ -28,18 +28,18 @@ describe('Portfolio MERN API', () => {
     expect(res.body.database).toBe('connected');
   });
 
-  it('GET /api/resume downloads Aryan_Paghdal_Resume.pdf', async () => {
+  it('GET /api/resume downloads Aryan_Paghadal_Resume.pdf', async () => {
     const res = await request(app).get('/api/resume');
     expect(res.status).toBe(200);
-    expect(res.headers['content-disposition']).toContain('Aryan_Paghdal_Resume.pdf');
+    expect(res.headers['content-disposition']).toContain('Aryan_Paghadal_Resume.pdf');
     expect(res.headers['content-type']).toContain('application/pdf');
   });
 
-  it('GET /api/profile returns seeded Aryan Paghdal profile', async () => {
+  it('GET /api/profile returns seeded Aryan Paghadal profile', async () => {
     const res = await request(app).get('/api/profile');
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
-    expect(res.body.data.name).toBe('Aryan Paghdal');
+    expect(res.body.data.name).toBe('Aryan Paghadal');
     expect(res.body.data.email).toBe('aryanpaghadal3@gmail.com');
   });
 
