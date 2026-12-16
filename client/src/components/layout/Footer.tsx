@@ -3,7 +3,7 @@ import { Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, MailIcon } from '../ui/SocialIcons';
 import { useProfile } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
-import { formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
+import { formatLinkedinUrl, formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
 import BlackHoleLogo from '../ui/BlackHoleLogo';
 
 function Footer() {
@@ -32,7 +32,7 @@ function Footer() {
       icon: GithubIcon,
     },
     {
-      href: profile?.linkedinUrl || 'https://www.linkedin.com/in/aryan-paghdal-299b00337',
+      href: formatLinkedinUrl(profile?.linkedinUrl),
       label: 'LinkedIn',
       icon: LinkedinIcon,
     },

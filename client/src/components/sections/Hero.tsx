@@ -5,7 +5,7 @@ import Button from '../ui/Button';
 import CornerFrame from '../ui/CornerFrame';
 import { useExperience, useProfile, useProjects, useSkills } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
-import { formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
+import { formatLinkedinUrl, formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
 
 interface ConsoleReply {
   question: string;
@@ -142,7 +142,7 @@ function Hero() {
       icon: GithubIcon,
     },
     {
-      href: profile?.linkedinUrl || 'https://www.linkedin.com/in/aryan-paghdal-299b00337',
+      href: formatLinkedinUrl(profile?.linkedinUrl),
       label: 'LinkedIn',
       icon: LinkedinIcon,
     },

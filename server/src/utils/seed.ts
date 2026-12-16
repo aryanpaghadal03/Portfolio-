@@ -13,6 +13,10 @@ export const seedDatabase = async (): Promise<void> => {
         existing.name = 'Aryan Paghadal';
         dirty = true;
       }
+      if (existing.linkedinUrl?.includes('aryan-paghdal-299b00337')) {
+        existing.linkedinUrl = 'https://www.linkedin.com/in/aryan-paghadal-299b00337/';
+        dirty = true;
+      }
       if (existing.stats?.some((s) => s.value === '86.4%' || s.label === 'BCA Score')) {
         existing.stats = existing.stats.map((s) =>
           s.value === '86.4%' || s.label === 'BCA Score'
@@ -60,7 +64,7 @@ export const seedDatabase = async (): Promise<void> => {
       phone: '+91 8780885454',
       location: 'Surat, Gujarat, India',
       githubUrl: 'https://github.com/aryanpaghadal03',
-      linkedinUrl: 'https://www.linkedin.com/in/aryan-paghdal-299b00337',
+      linkedinUrl: 'https://www.linkedin.com/in/aryan-paghadal-299b00337/',
       twitterUrl: '',
       resumeUrl:
         'https://github.com/aryanpaghadal03/aryanpaghadal03/blob/main/Aryan_Paghdal%20Resume.pdf',

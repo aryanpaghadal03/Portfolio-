@@ -10,6 +10,7 @@ import CornerFrame from '../ui/CornerFrame';
 import { useToast } from '../../context/ToastContext';
 import { useProfile, useSubmitContact } from '../../hooks/usePortfolio';
 import { getErrorMessage } from '../../services/api';
+import { formatLinkedinUrl } from '../../utils/profileFormat';
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters'),
@@ -51,7 +52,7 @@ function Contact() {
       icon: GithubIcon,
     },
     {
-      href: profile?.linkedinUrl || 'https://www.linkedin.com/in/aryan-paghdal-299b00337',
+      href: formatLinkedinUrl(profile?.linkedinUrl),
       label: 'LinkedIn',
       icon: LinkedinIcon,
     },

@@ -66,7 +66,7 @@ describe('Portfolio App', () => {
       phone: '+91 8780885454',
       location: 'Surat, Gujarat, India',
       githubUrl: 'https://github.com/aryanpaghadal03',
-      linkedinUrl: 'https://www.linkedin.com/in/aryan-paghdal-299b00337',
+      linkedinUrl: 'https://www.linkedin.com/in/aryan-paghadal-299b00337/',
       resumeUrl: '/resume.pdf',
       heroTechStack: ['MongoDB', 'Express.js', 'React', 'Node.js'],
       stats: [{ value: '4+', label: 'Major Projects', icon: 'code' }],
