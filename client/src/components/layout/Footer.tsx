@@ -4,6 +4,7 @@ import { GithubIcon, LinkedinIcon, TwitterIcon, MailIcon } from '../ui/SocialIco
 import { useProfile } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
 import { formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
+import BlackHoleLogo from '../ui/BlackHoleLogo';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -51,8 +52,8 @@ function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">
             <Link to="/" className="inline-flex items-center gap-3 text-white">
-              <span className="flex h-8 w-8 items-center justify-center border border-white/30 bg-black/75 font-mono text-xs font-bold">
-                {profile?.initials || 'AP'}
+              <span className="flex h-9 w-9 items-center justify-center border border-white/30 bg-black/75 p-1">
+                <BlackHoleLogo />
               </span>
               <span className="text-base font-light uppercase tracking-[0.26em]">
                 {displayName}

@@ -1,5 +1,6 @@
 import { Download, Eye, Award, Code, Users, Clock, Layers, Server, Database, Smartphone, Sparkles } from 'lucide-react';
 import CornerFrame from '../ui/CornerFrame';
+import BlackHoleLogo from '../ui/BlackHoleLogo';
 import { TechLogo } from '../ui/TechLogo';
 import { useProfile, useSkills } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
@@ -56,8 +57,8 @@ function About() {
               <div className="lg:col-span-5 space-y-6">
                 <div className="border border-white/15 bg-black/60 p-6 space-y-5 backdrop-blur-sm">
                   <div className="flex items-center gap-4 border-b border-white/15 pb-5">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-white/30 bg-black/70 font-mono text-lg font-bold text-white">
-                      {profile?.initials || 'AP'}
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-white/30 bg-black/70 p-1.5">
+                      <BlackHoleLogo />
                     </div>
                     <div>
                       <h3 className="text-lg font-medium text-white">{displayName}</h3>

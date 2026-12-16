@@ -4,6 +4,7 @@ import { Download } from 'lucide-react';
 import { useProfile } from '../../hooks/usePortfolio';
 import { RESUME_DOWNLOAD_URL } from '../../services/api';
 import { formatProfileName, RESUME_DOWNLOAD_FILENAME } from '../../utils/profileFormat';
+import BlackHoleLogo from '../ui/BlackHoleLogo';
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -75,8 +76,8 @@ function Header() {
           isScrolled ? 'top-2.5 sm:top-3' : 'top-5 sm:top-7'
         }`}
       >
-        <span className="flex h-10 w-10 items-center justify-center border border-white/35 bg-black/70 font-mono text-xs font-bold tracking-wider text-white backdrop-blur-sm sm:h-11 sm:w-11">
-          {profile?.initials || 'AP'}
+        <span className="flex h-10 w-10 items-center justify-center border border-white/35 bg-black/70 p-1 backdrop-blur-sm sm:h-11 sm:w-11">
+          <BlackHoleLogo />
         </span>
         <span className="hidden flex-col gap-1 leading-none min-[420px]:flex">
           <span className="text-[15px] font-light uppercase tracking-[0.28em]">
