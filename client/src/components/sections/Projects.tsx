@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Search, AlertCircle, RefreshCw, X, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from '../ui/SocialIcons';
 import Button from '../ui/Button';
@@ -8,6 +8,146 @@ import { useProjects } from '../../hooks/usePortfolio';
 import type { Project } from '../../types';
 
 const categories = ['All', 'Web', 'Mobile', 'Desktop', 'API', 'Other'];
+
+interface StackedProjectCardProps {
+  project: Project;
+  index: number;
+  total: number;
+  onSelect: (project: Project) => void;
+}
+
+function StackedProjectCard({ project, index, total, onSelect }: StackedProjectCardProps) {
+  const cardRef = useRef<HTMLElement | null>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const updateScale = () => {
+      const el = cardRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const stickyTop = 88 + index * 14;
+      // Subtle compression once pinned at top while subsequent cards slide over it
+      if (rect.top <= stickyTop + 2 && index < total - 1) {
+        const shrink = Math.min(0.05, Math.max(0, (stickyTop - rect.top + 20) * 0.00012));
+        setScale(1 - shrink);
+      } else {
+        setScale(1);
+      }
+    };
+
+    window.addEventListener('scroll', updateScale, { passive: true });
+    return () => window.removeEventListener('scroll', updateScale);
+  }, [index, total]);
+
+  const stickyOffset = 88 + Math.min(index, 5) * 14;
+
+  return (
+    <article
+      ref={cardRef}
+      onClick={() => onSelect(project)}
+      style={{
+        top: `${stickyOffset}px`,
+        transform: `scale(${scale})`,
+        transformOrigin: 'top center',
+        zIndex: 10 + index,
+      }}
+      className="group sticky mb-8 cursor-pointer transition-transform duration-200 will-change-transform last:mb-0"
+    >
+      <CornerFrame className="bg-[#050506]/95 p-6 sm:p-9 lg:p-11 backdrop-blur-xl shadow-[0_-24px_70px_rgba(0,0,0,0.92)] border-white/25 hover:border-white/55 transition-colors">
+        {/* Card Top Metadata Header (01 / PRIMARY TECH / STATUS) */}
+        <div className="grid grid-cols-3 items-center border-b border-white/15 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">
+          <span>0{index + 1}</span>
+          <span className="text-center truncate">
+            {project.technologies[0] || project.category}
+          </span>
+          <span className="text-right">
+            {project.featured ? 'Featured' : project.category}
+          </span>
+        </div>
+
+        {/* Main Split Content (Title + Copy + Stack left | Preview Artwork right) */}
+        <div className="mt-8 grid items-end gap-8 lg:min-h-[380px] lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-6 order-2 lg:order-1">
+            <div className="space-y-4">
+              <h3 className="text-2xl font-light tracking-[-0.02em] leading-[1.05] text-white sm:text-4xl lg:text-[2.75rem]">
+                {project.title}
+              </h3>
+
+              <p className="max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
+                {project.shortDescription}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-2">
+              {project.technologies.slice(0, 6).map((tech) => (
+                <span
+                  key={tech}
+                  className="border border-white/20 bg-black/80 px-3 py-1 font-mono text-[11px] text-white/85"
+                >
+                  {tech}
+                </span>
+              ))}
+              {project.technologies.length > 6 && (
+                <span className="border border-white/30 bg-white/10 px-3 py-1 font-mono text-[11px] text-white">
+                  +{project.technologies.length - 6}
+                </span>
+              )}
+            </div>
+
+            {/* Action Links Row */}
+            <div className="flex flex-wrap items-center gap-4 pt-3">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-2 border border-white/25 bg-black px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white hover:text-black"
+                >
+                  <GithubIcon className="h-3.5 w-3.5" />
+                  Source Code
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-2 border border-white bg-white px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-black font-medium transition-colors hover:bg-white/85"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Live Demo
+                </a>
+              )}
+              <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 transition-colors group-hover:text-white">
+                Details
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 order-1 lg:order-2">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/20 bg-black lg:h-[340px]">
+              {project.imageUrl ? (
+                <img
+                  src={project.imageUrl}
+                  alt={project.title}
+                  className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-black px-6 text-center text-xl font-light text-white">
+                  {project.title}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </CornerFrame>
+    </article>
+  );
+}
 
 function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -54,7 +194,7 @@ function Projects() {
             <span className="section-eyebrow">02 // Portfolio</span>
             <h2 className="section-title">Selected Work</h2>
             <p className="section-subtitle">
-              Full-stack web platforms, Android mobile applications, and desktop tools layered over live systems. Select any project to inspect details.
+              Full-stack web platforms, Android mobile applications, and desktop tools. Scroll through the stacked deck or select any project to read full specifications.
             </p>
           </div>
 
@@ -96,15 +236,9 @@ function Projects() {
 
           {/* Loading State */}
           {isLoading && (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="animate-pulse">
-                  <div className="aspect-[16/10] border border-white/15 bg-black/50" />
-                  <div className="-mt-12 mx-4 border border-white/15 bg-black/75 p-6 space-y-3">
-                    <div className="h-5 w-3/4 bg-white/[0.06]" />
-                    <div className="h-12 bg-white/[0.04]" />
-                  </div>
-                </div>
+            <div className="space-y-8">
+              {[1, 2].map((n) => (
+                <div key={n} className="h-[460px] animate-pulse border border-white/15 bg-black/60 p-8" />
               ))}
             </div>
           )}
@@ -144,106 +278,17 @@ function Projects() {
             </CornerFrame>
           )}
 
-          {/* Overlaying Staggered Editorial Projects Grid */}
+          {/* Sticky Stacked Deck of Overlaying Project Cards */}
           {!isLoading && !isError && filteredProjects.length > 0 && (
-            <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-12">
+            <div className="relative pb-6">
               {filteredProjects.map((project, idx) => (
-                <article
+                <StackedProjectCard
                   key={project._id}
-                  onClick={() => setSelectedProject(project)}
-                  className="group relative flex cursor-pointer flex-col md:even:mt-10"
-                >
-                  {/* Visual Canvas Layer */}
-                  <div className="relative aspect-[16/10] overflow-hidden border border-white/20 bg-black/50 backdrop-blur-sm">
-                    {project.imageUrl ? (
-                      <img
-                        src={project.imageUrl}
-                        alt={project.title}
-                        className="h-full w-full object-cover opacity-85 transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-black/60 px-6 text-center text-lg font-light text-white">
-                        {project.title}
-                      </div>
-                    )}
-
-                    {/* Atmospheric gradient & scanline sheen */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-
-                    {/* Top-left overlaid index HUD */}
-                    <div className="absolute left-4 top-4 flex items-center gap-2">
-                      <span className="border border-white/30 bg-black/80 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.2em] text-white backdrop-blur-sm">
-                        0{idx + 1}
-                      </span>
-                      {project.featured && (
-                        <Badge variant="primary" size="sm">Featured</Badge>
-                      )}
-                      <Badge variant="gray" size="sm" className="capitalize">
-                        {project.category}
-                      </Badge>
-                    </div>
-
-                    {/* Top-right expand icon */}
-                    <div className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center border border-white/35 bg-black/85 text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </div>
-                  </div>
-
-                  {/* Overlapping Frosted Glass Content Frame */}
-                  <CornerFrame className="relative z-10 mx-3 -mt-14 flex flex-1 flex-col space-y-4 bg-black/75 p-6 backdrop-blur-xl transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:border-white/40 sm:mx-5 sm:p-7">
-                    <h3 className="text-xl font-normal tracking-tight text-white">
-                      {project.title}
-                    </h3>
-
-                    <p className="line-clamp-2 text-sm leading-relaxed text-white/65">
-                      {project.shortDescription}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 5).map((tech) => (
-                        <span
-                          key={tech}
-                          className="border border-white/15 bg-black/65 px-2.5 py-0.5 font-mono text-[11px] text-white/80"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 5 && (
-                        <span className="border border-white/25 bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-white">
-                          +{project.technologies.length - 5}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-auto flex items-center gap-6 border-t border-white/10 pt-4">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 transition-colors hover:text-white"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <GithubIcon className="h-3.5 w-3.5" />
-                          Source Code
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white underline decoration-white/35 underline-offset-4 hover:decoration-white"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          Live Demo
-                        </a>
-                      )}
-                    </div>
-                  </CornerFrame>
-                </article>
+                  project={project}
+                  index={idx}
+                  total={filteredProjects.length}
+                  onSelect={setSelectedProject}
+                />
               ))}
             </div>
           )}
